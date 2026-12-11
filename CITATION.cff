@@ -1,0 +1,36 @@
+# Citation metadata for Recurve (Citation File Format, https://citation-file-format.github.io).
+cff-version: 1.2.0
+message: "If you use Recurve in published work, please cite it as below."
+type: software
+title: Recurve
+version: 1.0.0
+date-released: "2026-12-14"
+doi: 10.5281/zenodo.25098960
+license: MIT
+authors:
+  - family-names: "T."
+    given-names: "Hamza"
+abstract: >-
+  Recurve turns mouse tumor measurement spreadsheets (caliper length and width,
+  or one value per tumor per session such as an imaging signal) into
+  per-animal and group growth curves, growth, regression and regrowth rates,
+  recurrence-free and regrowth-free survival, group comparisons with effect
+  sizes, proportion endpoints and optional parametric analyses, written as
+  PDFs, CSV tables and an Excel workbook with a quality-check report. It
+  supports studies built around a deinduction day 0, reads several common
+  spreadsheet layouts, checks the data for mix-ups before analyzing it, and
+  includes a blinded tool for making recurrence calls. It runs as a Windows
+  program.
+keywords:
+  - tumor growth
+  - caliper
+  - palpation
+  - recurrence-free survival
+  - mouse models
+  - minimal residual disease
+  - tumor regression
+  - Kaplan-Meier
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25098960
+    description: The archived release of Recurve 1.0.0 on Zenodo.
