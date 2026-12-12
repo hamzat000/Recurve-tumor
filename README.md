@@ -2,48 +2,46 @@
 
 *Tumor growth curves, regression and recurrence from caliper measurements.*
 
-Recurve turns mouse tumor measurement spreadsheets into growth curves, survival
-curves, group statistics and tables. You give it caliper measurements - a
-length and a width per tumor per session - or one value per tumor per session,
-such as an imaging volume or a bioluminescence signal. You get back a folder of
-PDF figures and a run log that says what was read and what was left out, plus
-CSV tables and Excel workbooks if you ask for them.
+Recurve converts data from mouse tumor measurement spreadsheets into growth
+curves, survival curves, group statistics, and tables. Input caliper dimensions
+(length and width per tumor per session) or a single value for each tumor per
+session, like a bioluminescence signal or an imaging volume. The software
+creates a directory of pdf figures and a run log that notes kept and omitted
+data. CSV tables and Excel workbooks are optional.
 
-It is built for studies with a deinduction (DI) day 0: for example, tumors
-driven by an inducible oncogene that is switched off, then followed through
-regression, minimal residual disease and recurrence. Studies without a
-deinduction date also run, but give mainly the curves: days are then counted
-from the first measurement, and the growth rates, the survival curves and the
-readouts measured from deinduction are listed as not tested. Recurve is a
-point-and-click Windows program, so no code is needed.
+Recurve is a Windows program that needs no coding. It is made for studies with a
+deinduction (DI) day 0, like tumors where an inducible oncogene is turned off to
+monitor regression, minimal residual disease, and recurrence. Studies without a
+deinduction date work but mostly create curves. Here, the first measurement is
+the start point, and growth rates, survival curves, and results measured from
+deinduction are marked as not tested.
 
 With deinduction dates, one run gives you:
 
-- one page per animal with every tumor's curve, your notes on the points and
-  your recurrence calls marked;
-- group mean curves and every tumor's trajectory, by group;
-- growth, regression and regrowth rates, doubling times and landmark times,
-  such as the days to confirmed non-palpable;
-- recurrence-free survival from your recurrence calls, and regrowth-free
-  survival read from the measurements alone (Kaplan-Meier, log-rank tests,
-  hazard ratios);
-- rank-based group comparisons that report the size of each difference with
-  a 95% interval, not only a p-value;
-- a quality-check report, and a plain-language definition of every term.
+- one page for each animal with every tumor curve, your notes, and recurrence
+  calls;
+- group mean curves and every tumor trajectory sorted by group;
+- rates for growth, regression, and regrowth, plus doubling times and landmark
+  times (e.g., days to confirmed non-palpable);
+- survival without recurrence from recurrence calls and survival without
+  regrowth from measurements (Kaplan-Meier, log-rank tests, hazard ratios);
+- rank-based comparisons of groups giving each difference's size and its 95%
+  interval instead of just a p-value;
+- a quality-check report and plain-language definitions for every term.
 
-Recurve checks the data before it analyzes it. By default, a problem that
-could mix up animals, tumors or dates stops the run with a message saying what
-is wrong and where: the sheet row where it can, otherwise the animal, tumor or
-date. A blank cell means "not measured" and is never read as a zero, and your
-spreadsheet is never changed.
+Recurve checks your data before starting analysis. By default, errors that might
+swap animal, tumor, or date information will halt the process and show a message
+pointing to the row, animal, tumor, or date with the problem. Empty cells are
+recorded as "not measured" instead of zero. Your spreadsheet will not be
+modified.
 
-To start, unzip the Windows program, click Create example spreadsheet, choose
-the example as the input, then click Check my file and Run. On a desktop PC, a
-study of about two dozen animals runs in about a minute. Recurve is free
-research software under the MIT License, tested on Windows 11. It has
-not been validated for regulated work (such as GLP), it never makes a
-recurrence call itself, and its Holm adjustment covers the pairs of groups on
-one page, not the many readouts of a run.
+Extract the Windows program, click **Create example spreadsheet**, choose the
+example as input, then click **Check my file** and **Run**. A study involving
+roughly 24 animals completes in about a minute on a desktop PC. Recurve is free
+research software under the MIT License and has been tested on Windows 11. It is
+not validated for regulated work like GLP. The software does not perform a
+recurrence call; its Holm adjustment applies to the group pairs on one page
+instead of all readouts from a run.
 
 ## How it works, in one picture
 
@@ -52,83 +50,77 @@ one page, not the many readouts of a run.
        alt="Diagram of the Recurve workflow: your spreadsheet, then Check my file, then Run, then a new folder of PDF figures, logs and optional tables; an optional recurrence caller feeds your calls into the run.">
 </p>
 
-*Check my file shows how your spreadsheet will be read and writes nothing; Run
-checks the data, analyzes it and writes everything into a new folder.
-Recurrence calls are optional and always made by you.*
+*Check my file* shows how the program will read the spreadsheet and writes no
+files. **Run** examines the data, performs an analysis, and saves the results to
+a new folder. Recurrence calls are optional and always yours to make.
 
 More detail: [How Recurve works](docs/HOW_IT_WORKS.md).
 
 ## Why use it
 
-By hand, each study means computing volumes, lining every animal up on its own
-day 0, building Kaplan-Meier tables and copying values into Prism readout by
-readout. Recurve computes the volumes, the day-0 alignment, the survival curves
-and the group statistics in one run, checks the sheet first, and logs what it
-did. With **Save raw data**, the numbers behind the figures come out ready to
-paste into Prism.
+Manual analysis requires volume calculation, animal alignment to day 0, creating
+Kaplan-Meier tables, and transferring data to Prism. Recurve automates volume
+calculation, day-0 alignment, survival curves, and group statistics in one run.
+It validates the sheet first and logs all actions. Use **Save raw data** to
+export values ready for Prism.
 
 **Easy to start**
 
-- **No code.** Choose a spreadsheet, choose an output folder, click Run. On a
-  desktop PC, a study of about two dozen animals runs in about a minute.
-- **Reads a plain table as it is.** Any sheet with one row per measurement can
-  be read: common headings (mouse_id, Ear tag, side, flank) are recognized, and
-  otherwise you tell Recurve once which column is which (**Columns…**). It also
-  reads its own template, the same table as a CSV, and three fixed layouts: one
-  paper form, one date-by-tumor grid and one database export.
-- **Check my file before you run.** It reports the layout it recognized and
-  why, what each column was taken to mean, how many animals, tumors and
-  measurements it found, the groups, where day 0 came from, and anything that
-  would stop or change a run. It writes nothing and usually takes seconds.
-- **An example to copy.** **Create example spreadsheet…** writes a
-  ready-to-fill workbook with a few example rows, plus an example
-  recurrence-calls workbook.
-- **Plain-language help.** Every run writes `definitions.txt`, which explains
-  every term on every page and every table column, and **Info / Help** in the
-  window explains every option.
+- **No code.** Select a spreadsheet and output folder, then click Run. A study
+  of roughly 24 animals takes about a minute on a desktop PC.
+- **Reads a plain table as it is.** Recurve reads any sheet with one measurement
+  per row. It finds common headings like `mouse_id`, `Ear tag`, `side`, and
+  `flank`; otherwise you map the columns once in **Columns…**. It also accepts
+  its own template, that table as a CSV, and three fixed layouts: a paper form,
+  a date-by-tumor grid, and a database export.
+- **Check my file before you run.** It shows the layout, column meanings,
+  animal/tumor/measurement counts, groups, day 0 source, and any issues. It
+  writes no files and usually takes seconds.
+- **An example to copy.** **Create example spreadsheet…** makes a workbook for
+  data entry with sample rows and a sample recurrence-calls workbook.
+- **Plain-language help.** Each run saves `definitions.txt` to clarify terms and
+  columns. **Info / Help** in the window describes every option.
 
 **Careful with your data**
 
-- **Checks for mix-ups.** The same animal, tumor and date entered twice, a
-  measurement with no animal, a tumor label outside the study's set (such as
-  "Lefy" in a Left/Right study), a date or number that cannot be read, a
-  negative length or width, or two recurrence calls that disagree are errors.
-  A date that looks like a typo in the year, a reading that spikes and comes
-  straight back, or Left and Right that look swapped from one session on are
-  warnings. Messages name the sheet row where they can, otherwise the animal,
-  tumor or date.
-- **Nothing is quietly changed.** A recorded zero means "not palpable"; a
-  blank means "not measured". Readings are used as written. The few fixed rules
-  Recurve does apply (for example, a tumor with no reading on the deinduction
-  day takes its last reading from the 3 days before) are documented and named
-  in the run log.
-- **A record of every run.** Each run writes a new folder, and its log gives
-  the version, the main settings (such as the input format, volume formula,
-  landmark size and day 0), and what was read, left out and why, animal by
-  animal. Re-running the same file with the same settings gives the same
-  numbers: there is no random resampling.
+- **Checks for mix-ups.** Recurve flags errors including duplicate entries (same
+  animal, tumor, and date), measurements missing an animal, tumor labels outside
+  the study set (e.g., "Lefy" in a Left/Right study), unreadable dates or
+  numbers, negative lengths or widths, and disagreeing recurrence calls. It
+  issues warnings for year typos, sudden spikes that return immediately, or
+  swapped Left/Right readings. Messages identify the sheet row, animal, tumor,
+  or date.
+- **Nothing is quietly changed.** A zero means "not palpable"; a blank means
+  "not measured". Recurve uses readings as written. Documented rules (e.g., for
+  a tumor with no deinduction day reading, the last reading within the 3 days
+  before is used) appear in the run log.
+- **A record of every run.** Each run creates a new folder. The log lists the
+  version, main settings (input format, volume formula, landmark size, and day
+  0), and details what was read or excluded for each animal. Repeating the same
+  file and settings yields the same numbers because no random resampling occurs.
 
 **Useful analyses**
 
-- **Recurrence calls stay yours.** The built-in recurrence caller shows one
-  tumor at a time, blind to group and ear tag by default, suggests nothing, and
-  saves your calls into a copy of your workbook (or a separate calls file when
-  the input cannot take a sheet). Or record calls in a simple sheet.
-- **Survival without calls, too.** Regrowth-free survival counts the days from
-  deinduction until a tumor that has fallen below a landmark size (default
-  3 x 3 mm) is measured at or above it again, from the measurements alone.
-  Tumors that never fall below it are left out, by name.
-- **Effect sizes, not only p-values.** Each comparison reports the size of the
-  difference with a 95% interval, applies a Holm multiple-comparison
-  adjustment across the pairs of groups on a page, and says when the group
-  sizes cannot reach p < 0.05.
-- **Two tumors per animal, checked on your data.** Recurve measures how
-  strongly an animal's tumors move together, reports the effective number of
-  independent tumors, and gives per-animal versions of survival, recurrence
-  timing, post-recurrence rates and total burden.
-- **Your numbers, ready to re-plot.** With **Save raw data**, the numbers
-  behind every figure go into Excel workbooks laid out for pasting into
-  GraphPad Prism or Excel, with the animal and tumor of every value named.
+- **Recurrence calls stay yours.** The internal recurrence tool displays a
+  single tumor at a time, concealing the group and ear tag automatically, and
+  offers no suggestions. It stores calls in a duplicate of your workbook or, if
+  the input sheet is unavailable, a distinct calls file. You may also enter
+  calls manually in a sheet.
+- **Survival without calls, too.** Regrowth-free survival calculates the number
+  of days after deinduction when a tumor returns to the landmark size (default 3
+  x 3 mm) after dropping below it. This calculation uses only measurements.
+  Tumors that never fall below the landmark are excluded by name.
+- **Effect sizes, not only p-values.** Each comparison gives the size of the
+  difference with a 95% interval, uses a Holm multiple-comparison adjustment for
+  all group pairs per page, and shows if group sizes are too small to reach p <
+  0.05.
+- **Two tumors per animal, checked on your data.** Recurve calculates tumor
+  correlation, identifies the effective number of independent tumors, and
+  supplies data for each animal about survival, time to recurrence, rates after
+  recurrence, and overall burden.
+- **Your numbers, ready to re-plot.** The **Save raw data** option exports the
+  numbers for every figure into Excel workbooks formatted for GraphPad Prism or
+  Excel, with every animal and tumor named.
 
 ## Example output
 
@@ -137,9 +129,8 @@ paste into Prism.
        alt="Six example figures from Recurve's output on synthetic data: a per-animal page, group mean curves, Kaplan-Meier curves with numbers at risk, a group comparison, a waterfall plot and a heatmap.">
 </p>
 
-*A few of the PDF figures one run writes, from synthetic example data
-(invented animals and values). The waterfall and heatmap need the Additional
-readouts option.*
+Example PDF figures generated from synthetic data. The `waterfall` and `heatmap`
+plots require the **Additional readouts** option.
 
 <details>
 <summary><b>Larger examples</b> (synthetic example data)</summary>
@@ -149,116 +140,114 @@ readouts option.*
        alt="Example per-animal page from synthetic data: two tumors' volumes on a log scale over days after deinduction, with notes on the points and the user's recurrence calls marked as dashed lines.">
 </p>
 
-*One page per animal: every tumor's curve, the notes typed in the spreadsheet,
-the deinduction day and your recurrence calls (RR = right tumor recurred,
-RL = left). This is the log-scale page. Synthetic example data.*
+Each animal page shows every tumor curve, spreadsheet notes, deinduction day,
+and recurrence calls (RR = right tumor recurred, RL = left). Shown here: the
+log-scale page. Synthetic example data.
 
 <p align="center">
   <img src="docs/images/survival_curve.png" width="650"
        alt="Kaplan-Meier curves from synthetic data: regrowth-free survival for three groups, with a number-at-risk table and pairwise statistics below.">
 </p>
 
-*Regrowth-free survival (Kaplan-Meier, per animal): days from deinduction until
-the animal's first tumor that shrank below 3 x 3 mm is measured at or above
-that size again, read from the measurements alone (RgFS50 = median
-regrowth-free time). Log-rank tests (Holm-adjusted between pairs), hazard
-ratios with 95% intervals and the number at risk. The same page is drawn for
-recurrence-free survival from your calls. Synthetic example data.*
+*Regrowth-free survival (Kaplan-Meier, per animal):* Time elapsed after
+deinduction until the first of the animal's tumors that fell below 3 x 3 mm is
+recorded at 3 x 3 mm or larger again. This uses measurements only (`RgFS50` =
+median regrowth-free time). It includes hazard ratios with 95% intervals, the
+number at risk, and Holm-adjusted log-rank tests between pairs. Another page
+shows recurrence-free survival using your calls. *Synthetic example data.*
 
 <p align="center">
   <img src="docs/images/group_comparison.png" width="800"
        alt="Group comparison page from synthetic data: tumor burden after deinduction for three groups, each tumor a dot with mean and SEM, p-values for each pair and a text block of effect sizes with 95% intervals.">
 </p>
 
-*A group comparison page: every tumor drawn as a dot with the mean and SEM, a
-Kruskal-Wallis test across groups and Mann-Whitney U per pair (Holm-adjusted).
-Under the plot, per pair: the Hodges-Lehmann shift (the median of all pairwise
-differences, which the page calls the median difference) and the
-rank-biserial r, each with a 95% interval, then a Welch check. Rank tests do
-not assume a normal distribution, but they do count each tumor as an
-independent observation. Synthetic example data.*
+The group comparison page displays individual tumors as points alongside the
+mean and SEM. It runs a **Kruskal-Wallis** test across groups and **Mann-Whitney
+U** tests for each pair (**Holm**-adjusted). Under the plot, every pair lists
+the **Hodges-Lehmann** shift (labeled **median difference**) and the
+**rank-biserial r** with 95% intervals, along with a **Welch** check. These rank
+tests do not require a normal distribution and consider every tumor a separate
+data point. Synthetic example data.
 
 <p align="center">
   <img src="docs/images/group_means.png" width="650"
        alt="Line chart from synthetic data: mean tumor volume with SEM error bars for three groups over days after deinduction.">
 </p>
 
-*Group mean tumor volume over time: the mean with SEM error bars, tumors pooled
-in 3-day bins; the legend gives the number of tumors per group. Synthetic
-example data.*
+**Group mean tumor volume over time**: mean with SEM error bars, where tumors
+are pooled into 3-day bins. The legend displays the count of tumors for each
+group. Synthetic example data.
 
 <p align="center">
   <img src="docs/images/response.png" width="850"
        alt="Two synthetic-data figures: a waterfall plot of each tumor's final percent change from its volume at deinduction, colored by group, and a heatmap of every tumor's volume over time with unmeasured days in gray.">
 </p>
 
-*With Additional readouts: a waterfall of each tumor's final change from its
-volume at deinduction, and a heatmap of every tumor over time (gray = not
-measured). Synthetic example data.*
+*Additional readouts:* A waterfall plot showing the change in final volume for
+each tumor since deinduction and a heatmap of all tumors by time (gray
+represents missing data). *Synthetic example data.*
 
 </details>
 
 ## Download
 
-- **Windows program** (tested on Windows 11; Windows 10 is untested):
-  download `Recurve-1.0.0-windows.zip` from the Zenodo record
-  (DOI: [10.5281/zenodo.25098960](https://doi.org/10.5281/zenodo.25098960))
-  or the [GitHub release page](https://github.com/hamzat000/recurve/releases),
-  unzip it and double-click the `.exe` inside. The zip holds only the program,
-  `README.txt` and `LICENSE.txt`. Nothing to install. The program is not
-  code-signed, so Windows may say "Windows protected your PC": click "More
-  info", then "Run anyway". Each start takes a few seconds while it unpacks
-  (the first one a little longer). For a desktop shortcut on Windows 11,
-  right-click the `.exe`, click "Show more options", then "Send to" >
-  "Desktop (create shortcut)".
-- **Manual:** `Recurve-1.0.0-manual.html`, a separate download from the same
-  two pages (it is not in the zip). It shows how to read the figures and, in
-  its final part, how the readouts and statistics are computed. Open it in a
-  web browser.
+- **Windows program** (tested on Windows 11; Windows 10 remains untested):
+  Get `Recurve-1.0.0-windows.zip` from the [GitHub release
+  page](https://github.com/hamzat000/recurve/releases) or the Zenodo
+  record ([DOI:
+  10.5281/zenodo.25098960](https://doi.org/10.5281/zenodo.25098960)). Extract
+  the folder and launch the `.exe`. This zip file includes the software,
+  `README.txt`, and `LICENSE.txt`. No setup is needed. If you see "Windows
+  protected your PC", select "More info" and then "Run anyway". The program
+  needs a few seconds to unpack at startup. To make a Windows 11 desktop
+  shortcut, click the `.exe` with the right mouse button, choose "Show more
+  options", and then "Send to" > "Desktop (create shortcut)".
+- **Manual:** Get `Recurve-1.0.0-manual.html` from those same links. It is
+  excluded from the zip file. View it using a web browser to see how to
+  interpret figures and see the math for readouts and statistics.
 
 ## Quick start
 
-1. Start Recurve (the `.exe`, or a desktop shortcut to it).
-2. Click **Create example spreadsheet…** and save it. This writes a
-   measurements workbook and a recurrence-calls workbook, both holding a few
-   EXAMPLE rows so you can see the layout.
-3. Choose the example measurements workbook as the input spreadsheet, and an
-   output folder.
-4. Click **Check my file** and read what it found. It writes nothing. On the
-   example it notes a couple of things worth knowing, such as an animal with
-   no measurement after day 0; that is expected.
-5. Click **Run**. The results folder opens when the run ends (or click
-   **Open results folder**). Read `log_qc_report.txt` first, then the PDFs;
-   `definitions.txt` explains every term.
+1. Start Recurve via the `.exe` or desktop shortcut.
+2. Click **Create example spreadsheet…** and save it to make a measurements
+   workbook and a recurrence-calls workbook with sample data.
+3. Pick the example measurements workbook as your input spreadsheet and choose
+   an output folder.
+4. Click **Check my file** to review the findings. It writes no files. The
+   example notes expected issues, such as animals with no measurement after day
+   0.
+5. Click **Run**. When finished, the results folder opens (or click **Open
+   results folder**). View `log_qc_report.txt` before the PDFs;
+   `definitions.txt` defines all terms.
 
 <p align="center">
   <img src="docs/images/window_check.png" width="816"
        alt="Recurve's main window with a synthetic example workbook chosen, showing the Check my file report: the layout it recognized, counts of animals, tumors and measurements, the groups, and warnings about one animal without a deinduction date and a possible left/right swap.">
 </p>
 
-*Check my file on a larger synthetic study of 24 animals
-(the built-in example gives a much shorter report): it names the layout it
-recognized and the cells that identified it, counts what it found, and lists
-what is worth knowing, such as a possible Left/Right swap, which is reported,
-not changed. Top banner cropped.*
+**Check my file** for a synthetic study involving 24 animals. It produces a
+longer report than the built-in example. The report names the recognized layout,
+identifies the specific cells used, totals findings, and lists key details
+including a potential Left/Right swap. The program shows these results without
+modifying the data. The top banner is cropped.
 
-The example has only a few rows, so its figures are nearly empty.
-For your own study, delete the EXAMPLE rows and enter your data in the same
-workbook, or choose your existing spreadsheet and click **Check my file**. The
-[quick start guide](docs/QUICKSTART.md) walks through both, with recurrence
-calls and the options worth knowing.
+The example has few rows and creates sparse figures. Remove the EXAMPLE rows to
+add your data to this workbook. Alternatively, choose your current spreadsheet
+and select **Check my file**. The [quick start guide](docs/QUICKSTART.md)
+describes both ways and main options.
 
 ## What you need
 
-A spreadsheet (`.xlsx` or `.xlsm`, or a `.csv`, `.tsv` or `.txt` file) giving,
-for each tumor at each session, the animal, the tumor (Left/Right, or up to
-twelve labels per animal), the date, and either a length and width in mm or
-one value. Each animal's deinduction date and group can be in the measurements
-file or in a small animals table; one deinduction date for the whole study can
-also be typed in the window. Recurrence calls are optional.
+Supply a spreadsheet (`.xlsx`, `.xlsm`, `.csv`, `.tsv`, or `.txt`) with the
+animal ID, tumor label (e.g., Left/Right, or up to twelve labels per animal),
+date, and either a length and width in mm or a single value for each tumor at
+each session. You may put animal deinduction dates and groups inside the
+measurements file or a separate small animals table; otherwise, enter one
+deinduction date for the entire study in the window. You may choose to include
+recurrence calls.
 
-The simplest input is one row per measurement, as in the template Recurve
-writes (a `measurements` sheet and an `animals` sheet):
+The simplest input puts each measurement in its own row, following the Recurve
+template with `measurements` and `animals` sheets:
 
 | animal_id | tumor | date | length | width | note |
 |---|---|---|---|---|---|
@@ -270,27 +259,26 @@ writes (a `measurements` sheet and an `animals` sheet):
 |---|---|---|---|
 | M001 | 2025-03-06 | control | |
 
-A length and width of 0 and 0 mean not palpable; blank cells mean not
-measured. Your own headings can be used instead (**Columns…**).
+Measurements of 0 for length and 0 for width indicate not palpable; empty cells
+indicate not measured. You may use your own headings instead (**Columns…**).
 
-The five layouts Recurve recognizes by itself are that template, the same
-table as a `.csv`, `.tsv` or `.txt` file, and three fixed layouts: one
-paper-form transcription layout of repeated session blocks (`style1`), one
-date-by-tumor grid layout (`style2`), and the RDB_Export of one specific tumor
-database (other labs can ignore it). Old `.xls` files must be saved as `.xlsx`
-first. Details: the [quick start guide](docs/QUICKSTART.md#use-your-own-data)
-and the user manual.
+Recurve identifies five layouts: that template, the same table saved as a
+`.csv`, `.tsv`, or `.txt` file, plus three fixed formats: `style1` (repeated
+session blocks), `style2` (date-by-tumor grid), and RDB_Export (ignore if not
+from that specific database). Convert old `.xls` files to `.xlsx` before use.
+See the [quick start guide](docs/QUICKSTART.md#use-your-own-data) and user
+manual for details.
 
-**Single-value studies:** set "What one measurement is" to `value` and give a
-`value` column in place of length and width, in the template, a CSV or a mapped sheet. Give the unit and
-a detection limit so that "gone" and "recurred" mean something for your
-signal.
+**Single-value studies:** set "What one measurement is" to `value`. In the
+template, CSV, or mapped sheet, provide a `value` column instead of length and
+width. Provide the unit and detection limit so "gone" and "recurred" are defined
+for your signal.
 
-**Recurrence calls** are made by you, never by the program. Record them in a
-calls sheet (`animal_id, tumor, recurrence_date, call, note`; a
-`recurrence_day` column of days after day 0 works in place of the date, as in
-the example calls file), or make them in Recurve's own recurrence caller
-(**Call recurrences...**).
+**Recurrence calls** are entered by the user manually instead of by the
+software. You may record entries in a calls sheet (`animal_id, tumor,
+recurrence_date, call, note`; a `recurrence_day` column of days after day 0
+works in place of the date, as in the example calls file) or use the **Call
+recurrences...** tool in Recurve.
 
 ## What you get
 
@@ -298,99 +286,97 @@ Each run writes a new `run_<date>_<time>` folder:
 
 | In the run folder | What it is | When |
 |---|---|---|
-| `log_qc_report.txt` | The run log, the quality checks, and the exact version and main settings used | Always |
-| `definitions.txt` | What every term means and how it was measured | Always |
-| `per_animal_curves/` | One page per animal, in each scale chosen | Always |
-| `group_comparisons/` | Group curves, comparisons, proportions, survival and regrowth curves | Always (survival curves need deinduction dates; regrowth-after-recurrence pages need calls) |
-| `significant_results.pdf` | An index of every statistical page with p < 0.05 (Holm-adjusted where a pairwise test is adjusted), with copies of those pages | When at least one page has p < 0.05 |
-| `tables/`, `response/` | Every CSV table and `palpation_results.xlsx`; waterfall, spider and heatmap pages | **Additional readouts** |
-| `parametric_analyses/` | A separate folder of parametric versions: Welch tests, Barnard's exact test and a Weibull survival model, with a report of whether their assumptions hold | **Make assumptions for parametric statistics?** |
-| `Raw_data/` | The numbers behind every figure, one Excel workbook per kind of figure | **Save raw data (Prism-ready Excel files)** |
+| `log_qc_report.txt` | Run log, quality checks, version, and main settings | Always |
+| `definitions.txt` | Definitions of terms and measurements | Always |
+| `per_animal_curves/` | One page per animal for each chosen scale | Always |
+| `group_comparisons/` | Curves for groups, comparisons, proportions, survival, and regrowth | Always (deinduction dates are required for survival curves; calls are required for regrowth-after-recurrence pages) |
+| `significant_results.pdf` | Index and copies of all pages where p < 0.05 (using the Holm-adjusted p for adjusted pairwise tests) | If any page contains p < 0.05 |
+| `tables/`, `response/` | CSV tables, `palpation_results.xlsx`, waterfall, spider, and heatmap pages | **Additional readouts** |
+| `parametric_analyses/` | Welch tests, Barnard's exact test, Weibull survival model, and assumption reports | **Make assumptions for parametric statistics?** |
+| `Raw_data/` | Numbers for every figure in one Excel workbook per figure type | **Save raw data (Prism-ready Excel files)** |
 
-- The per-animal pages are drawn in volume and size by default (a log-scale
-  page is optional).
-- `significant_results.pdf` is a shortcut into the figures, not a list of
-  findings: it gathers pages from many readouts, and no correction is made
-  across them. The original pages stay where they are.
-- The rank-based results are the main results. Comparison pages also print
-  a short Welch check under them; the parametric folder is an optional
-  companion.
+- Per-animal pages use linear volume and size scales by default; a log-scale
+  page is available.
+- `significant_results.pdf` links to figures from multiple readouts rather than
+  listing findings. It does not apply corrections across readouts. Original
+  pages stay in place.
+- The primary results are the rank-based results. Comparison pages have a brief
+  Welch check; the parametric folder is optional.
 
-Three more options, all off by default, change what is analyzed. **Select
-specific groups** analyzes only the groups you choose; the others are used for
-nothing, and tests across groups then use only the groups chosen.
-**Only compare groups vs. a single reference** compares each group with one
-reference group (normally the control) instead of every pair; choose it before
-you look at the results. **Save raw data (Prism-ready Excel files)** adds
-`Raw_data/` (above).
+Three more options, off by default, modify the analysis. **Select specific
+groups** includes only the chosen groups and removes others from group tests.
+**Only compare groups vs. a single reference** compares each group to one
+reference (usually the control) rather than every pair; enable this before
+viewing results. **Save raw data (Prism-ready Excel files)** creates the
+`Raw_data/` folder mentioned above.
 
 ## The analysis, step by step
 
-1. **Read and check.** Recurve detects the layout, decides the day/month order
-   of dates once per column, and runs its data checks before any analysis.
-2. **Day 0.** Days are counted from each animal's own deinduction date (from
-   the first measurement when there is none).
-3. **Volume.** A caliper length L and width W become a volume,
-   (pi/6) x L x W^2 by default or 0.5 x L x W^2, with L the larger of the two.
-4. **Curves and rates.** Per-animal and group curves; per tumor, growth,
-   regression and regrowth rates, doubling times, landmark times, burden
-   (area under the curve) and maximum volume.
-5. **Recurrence and survival.** Kaplan-Meier recurrence-free survival from
-   your calls and regrowth-free survival from the measurements, per animal and
-   per tumor, with log-rank tests and hazard ratios.
-6. **Group statistics.** Kruskal-Wallis and Mann-Whitney U tests with Holm
-   adjustment and effect sizes with 95% intervals, with a short Welch check on
-   the comparison pages; proportions (such as complete response) with Wilson
-   and Newcombe intervals and exact tests.
+1. **Read and check.** Recurve identifies the layout, fixes the day/month order
+   of dates per column, and performs data checks before starting.
+2. **Day 0.** Time starts at the deinduction date for every animal (using the
+   first measurement if none is listed).
+3. **Volume.** Recurve finds volume using caliper length L and width W. The
+   standard formula is (pi/6) x L x W^2; the other is 0.5 x L x W^2, where L is
+   the bigger value.
+4. **Curves and rates.** It gives curves for each animal and group. It computes
+   doubling times, landmark times, maximum volume, burden (area under the
+   curve), and growth, regression, and regrowth rates for each tumor.
+5. **Recurrence and survival.** It computes Kaplan-Meier recurrence-free
+   survival from your calls and regrowth-free survival from measurements for
+   each tumor and animal, including hazard ratios and log-rank tests.
+6. **Group statistics.** It runs Mann-Whitney U tests and Kruskal-Wallis tests
+   with Holm adjustment and effect sizes with 95% intervals, plus a Welch check
+   on comparison pages; exact tests and Wilson and Newcombe intervals for
+   proportions (like complete response).
 
-[How Recurve works](docs/HOW_IT_WORKS.md) explains each step in a page; the
-methods, the final part of the manual, give the formulas and rules.
+The [How Recurve works](docs/HOW_IT_WORKS.md) page details every stage. The
+manual's methods section lists the formulas and rules.
 
 ## Limits
 
-- **Platforms.** The download is a Windows program; there is no macOS or
-  Linux build. Only Windows 11 is tested; Windows 10 is untested. The program
-  is not code-signed, and there is no installer and no automatic update.
-- **Design.** Readouts and labels are built around a deinduction day 0 (the
-  pages say "days after deinduction", DI). Without deinduction dates, a study
-  gives mainly the curves.
-- **Input.** Recurve does not read every spreadsheet: it reads the five layouts
-  above (three of them fixed layouts) and any sheet with one row per
-  measurement (through **Columns…**). Other layouts must be rearranged into one
-  row per measurement first. The paper form and the grid hold Left and Right
-  tumors only. No `.xls`, `.ods` or Google Sheets files, and no direct database
-  connection.
-- **Recurrence.** Recurve does not detect recurrence; every recurrence call is
-  yours. Regrowth-free survival is the measurement-only alternative.
-- **Statistics.** The Holm adjustment covers the pairwise tests on one page,
-  not the many readouts of a run. Per-tumor analyses count each tumor as an
-  observation; Recurve reports how strongly an animal's tumors move together
-  and gives per-animal versions of survival, recurrence timing,
-  post-recurrence rates and total burden, but does not correct per-tumor
-  p-values for it. Survival tests assume censoring unrelated to outcome.
-  Caliper volume is an ellipsoid approximation, and rates from a few coarse
-  palpation readings are best compared between groups rather than between
-  animals.
-- **Status.** Recurve is research software. It has not been validated for
-  regulated work (such as GLP), and it does not replace your judgment or a
-  statistician's.
+- **Platforms.** This software runs on Windows. No versions exist for macOS or
+  Linux. Only Windows 11 is tested; Windows 10 is not tested. The program lacks
+  a code signature, an installer, and automatic updates.
+- **Design.** Data labels use a day 0 for deinduction (the pages state "days
+  after deinduction", DI). If a study lacks deinduction dates, it mainly
+  provides curves.
+- **Input.** Recurve processes the five layouts above (three are fixed) plus
+  sheets where each measurement has its own row (through **Columns…**). Convert
+  other layouts to one row per measurement first. The paper form and grid store
+  Left and Right tumors only. It does not accept `.xls`, `.ods`, or Google
+  Sheets files or direct database links.
+- **Recurrence.** Recurve does not identify recurrence; you must label every
+  recurrence. Regrowth-free survival is the alternative based on measurements
+  alone.
+- **Statistics.** The Holm adjustment applies to pairwise tests on one page, not
+  many readouts of a run. Each tumor is an observation in per-tumor analyses.
+  Recurve shows the strength of correlation between an animal's tumors and
+  provides per-animal versions of survival, recurrence timing, post-recurrence
+  rates, and total burden, yet it does not correct per-tumor p-values for it.
+  Survival tests assume censoring is independent of outcome. Caliper volume is
+  an ellipsoid approximation. Rates from a few coarse palpation readings are
+  better compared between groups than between animals.
+- **Status.** Recurve is research software. It is not validated for regulated
+  work (such as GLP) and does not substitute your judgment or a statistician's.
 
 ## Documentation
 
-- [Quick start guide](docs/QUICKSTART.md): from download to first results,
-  then your own data.
-- [How Recurve works](docs/HOW_IT_WORKS.md): the analysis, step by step.
-- **Info / Help** in the window: every option and output, in plain language.
-- The manual (`Recurve-1.0.0-manual.html`, a separate download from the
-  Zenodo record or the GitHub release page): how to read the figures, and in
-  its final part, the methods: how the readouts and statistics are computed,
-  and the rules behind them. Open it in a web browser.
-- [`CHANGELOG.md`](CHANGELOG.md): what changed in each release.
+- [Quick start guide](docs/QUICKSTART.md): from download to your first results.
+- [How Recurve works](docs/HOW_IT_WORKS.md): step-by-step analysis.
+- **Info / Help** in the window: plain language descriptions of every option and
+  output.
+- The manual (`Recurve-1.0.0-manual.html`, separate download from Zenodo or
+  GitHub): figure interpretation and the methods for computing readouts and
+  statistics. Open in a web browser.
+- [`CHANGELOG.md`](CHANGELOG.md): release change history.
 
 ## Contact
 
-Report problems by opening an issue at https://github.com/hamzat000/recurve/issues, attaching the
-`log_qc_report.txt` from the run's folder (a free GitHub account is needed). It records the exact version and the main settings of the run.
+Report problems by opening an issue at
+https://github.com/hamzat000/recurve/issues. Include the
+`log_qc_report.txt` from the run's folder; it shows the exact version and main
+settings. You need a free GitHub account.
 
 ## How to cite
 
@@ -399,18 +385,18 @@ If you use Recurve in published work, please cite the archived release:
 > T., Hamza (2026). Recurve (version 1.0.0). Zenodo.
 > https://doi.org/10.5281/zenodo.25098960
 
-[`CITATION.cff`](CITATION.cff) gives the same citation details in a
-machine-readable form. In a methods section, name the version you used; every
-run's `log_qc_report.txt` records it.
+[`CITATION.cff`](CITATION.cff) provides machine-readable citation details. State
+the version used in your methods section; each run records the version in
+`log_qc_report.txt`.
 
 ## License
 
-- Recurve (the program, the manual, the READMEs, `CHANGELOG.md` and
-  `docs/`): MIT License, see [`LICENSE`](LICENSE).
-- Third-party components bundled in the Windows program (Python, numpy, scipy,
-  matplotlib and others) keep their own licenses, collected in
-  [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt). In the zip,
-  `LICENSE.txt` holds the MIT license followed by these notices.
+- Recurve, the manual, the READMEs, `CHANGELOG.md`, and `docs/` are governed by
+  the MIT License: see [`LICENSE`](LICENSE).
+- Other software used in the Windows program, such as Python, numpy, scipy, and
+  matplotlib, keep their original licenses in
+  [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt). The zip file includes
+  these notices and the MIT license inside `LICENSE.txt`.
 
-Recurve is research software, provided as is, without warranty. It is not a
-medical device. Check its results against your own judgment of the data.
+Recurve is research software offered as is, without warranty. This is not a
+medical device. Compare the output to your own assessment of the data.
