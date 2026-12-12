@@ -2,10 +2,10 @@
 
 This page explains, step by step, what Recurve does with a spreadsheet. It is
 written for scientists, not programmers. Each section ends with the section of
-the methods document that gives the formulas and rules: "Recurve
-methods.html" in the Windows program folder (open it in a web browser). The
-user manual ("Recurve manual.html", in the same folder) shows how to read the
-figures.
+the methods that gives the formulas and rules. The methods are the final part
+(Part 2) of the manual, `Recurve-1.0.0-manual.html`, a separate download from
+the Zenodo record or the GitHub release page (open it in a web browser); its
+first part shows how to read the figures.
 
 <p align="center">
   <img src="images/overview.png" width="900"

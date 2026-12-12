@@ -202,16 +202,23 @@ measured). Synthetic example data.*
 
 - **Windows program** (tested on Windows 11; Windows 10 is untested):
   download `Recurve-1.0.0-windows.zip` from the Zenodo record
-  (DOI: [10.5281/zenodo.25098960](https://doi.org/10.5281/zenodo.25098960)),
-  unzip it and double-click the `.exe` inside (or "Create Desktop Shortcut.cmd"
-  for a desktop icon). Nothing to install. The program is not code-signed, so
-  Windows may say "Windows protected your PC": click "More info", then "Run
-  anyway". Each start takes a few seconds while it unpacks (the first one a
-  little longer).
+  (DOI: [10.5281/zenodo.25098960](https://doi.org/10.5281/zenodo.25098960))
+  or the [GitHub release page](https://github.com/hamzat000/recurve/releases),
+  unzip it and double-click the `.exe` inside. The zip holds only the program,
+  `README.txt` and `LICENSE.txt`. Nothing to install. The program is not
+  code-signed, so Windows may say "Windows protected your PC": click "More
+  info", then "Run anyway". Each start takes a few seconds while it unpacks
+  (the first one a little longer). For a desktop shortcut on Windows 11,
+  right-click the `.exe`, click "Show more options", then "Send to" >
+  "Desktop (create shortcut)".
+- **Manual:** `Recurve-1.0.0-manual.html`, a separate download from the same
+  two pages (it is not in the zip). It shows how to read the figures and, in
+  its final part, how the readouts and statistics are computed. Open it in a
+  web browser.
 
 ## Quick start
 
-1. Start Recurve (the `.exe`, or the desktop icon).
+1. Start Recurve (the `.exe`, or a desktop shortcut to it).
 2. Click **Create example spreadsheet…** and save it. This writes a
    measurements workbook and a recurrence-calls workbook, both holding a few
    EXAMPLE rows so you can see the layout.
@@ -235,8 +242,7 @@ recognized and the cells that identified it, counts what it found, and lists
 what is worth knowing, such as a possible Left/Right swap, which is reported,
 not changed. Top banner cropped.*
 
-The example has only a few rows, so its figures are nearly empty (a copy of
-both example files is also in the `examples` folder of the Windows download).
+The example has only a few rows, so its figures are nearly empty.
 For your own study, delete the EXAMPLE rows and enter your data in the same
 workbook, or choose your existing spreadsheet and click **Check my file**. The
 [quick start guide](docs/QUICKSTART.md) walks through both, with recurrence
@@ -338,7 +344,7 @@ you look at the results. **Save raw data (Prism-ready Excel files)** adds
    and Newcombe intervals and exact tests.
 
 [How Recurve works](docs/HOW_IT_WORKS.md) explains each step in a page; the
-methods document gives the formulas and rules.
+methods, the final part of the manual, give the formulas and rules.
 
 ## Limits
 
@@ -375,13 +381,11 @@ methods document gives the formulas and rules.
   then your own data.
 - [How Recurve works](docs/HOW_IT_WORKS.md): the analysis, step by step.
 - **Info / Help** in the window: every option and output, in plain language.
-- The user manual ("Recurve manual.html" in the Windows program folder): how
-  to read the figures.
-- The methods ("Recurve methods.html" in the Windows program folder): how the
-  readouts and statistics are computed, and the rules behind them.
+- The manual (`Recurve-1.0.0-manual.html`, a separate download from the
+  Zenodo record or the GitHub release page): how to read the figures, and in
+  its final part, the methods: how the readouts and statistics are computed,
+  and the rules behind them. Open it in a web browser.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed in each release.
-
-Open the manual and the methods in a web browser.
 
 ## Contact
 
@@ -401,11 +405,12 @@ run's `log_qc_report.txt` records it.
 
 ## License
 
-- Recurve (the program, the manual and the methods, the READMEs,
-  `CHANGELOG.md` and `docs/`): MIT License, see [`LICENSE`](LICENSE).
+- Recurve (the program, the manual, the READMEs, `CHANGELOG.md` and
+  `docs/`): MIT License, see [`LICENSE`](LICENSE).
 - Third-party components bundled in the Windows program (Python, numpy, scipy,
   matplotlib and others) keep their own licenses, collected in
-  [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt).
+  [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt). In the zip,
+  `LICENSE.txt` holds the MIT license followed by these notices.
 
 Recurve is research software, provided as is, without warranty. It is not a
 medical device. Check its results against your own judgment of the data.

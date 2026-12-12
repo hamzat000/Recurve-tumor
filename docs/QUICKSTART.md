@@ -7,16 +7,20 @@ covers only what you need to start.
 ## 1. Get Recurve
 
 - **Windows:** download `Recurve-1.0.0-windows.zip` from the Zenodo record
-  (its DOI is under [Download](../README.md#download) in the README) and
-  unzip it anywhere, for example in Documents. Nothing to install.
+  (its DOI is under [Download](../README.md#download) in the README) or the
+  GitHub release page, and unzip it anywhere, for example in Documents.
+  Nothing to install. The zip holds the program, `README.txt` and
+  `LICENSE.txt`. The manual, `Recurve-1.0.0-manual.html`, is a separate
+  download from the same pages.
 
 ## 2. Start it
 
-- **Windows:** double-click "Create Desktop Shortcut.cmd" once for a desktop
-  icon, or double-click the `.exe` in the folder. Each start takes a few
+- **Windows:** double-click the `.exe` in the folder. Each start takes a few
   seconds while the program unpacks (the first one a little longer). The
   program is not code-signed, so Windows may show "Windows protected your PC":
-  click "More info", then "Run anyway".
+  click "More info", then "Run anyway". For a desktop shortcut on Windows 11,
+  right-click the `.exe`, click "Show more options", then "Send to" >
+  "Desktop (create shortcut)".
 
 The window opens with the three steps written at its top: choose your
 spreadsheet, choose where to save, click Run.
@@ -48,8 +52,7 @@ Top banner cropped.*
 
 The example holds only a few rows for three invented animals (one of them
 marked excluded), so its figures are nearly empty. Its job is to show the
-shape of the input and of the results folder. A copy of both example files is
-also in the `examples` folder of the Windows download.
+shape of the input and of the results folder.
 
 ## 4. What to read first
 

@@ -39,7 +39,7 @@ spreadsheets into growth curves, statistics and tables.
   definitions of every term. With "Save raw data (Prism-ready Excel files)"
   (off by default), a Raw_data folder holds the numbers behind every figure,
   one Excel workbook per kind of figure, ready to paste into Prism or Excel.
-- **Interface:** a Windows program (tested on Windows 11, no install), with a
-  user manual, a methods document, in-app help, a quick start guide and a page
-  on how it works.
+- **Interface:** a Windows program (tested on Windows 11, no install), with
+  in-app help, a user manual whose final part is the methods (a separate
+  download), a quick start guide and a page on how it works.
 - **License:** MIT License, for the program and its documentation.
