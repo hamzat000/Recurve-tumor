@@ -1,13 +1,15 @@
 # Recurve
 
-*Tumor growth curves, regression and recurrence from caliper measurements.*
+*Tumor growth curves, regression and recurrence from your tumor measurements.*
 
 Recurve converts data from mouse tumor measurement spreadsheets into growth
-curves, survival curves, group statistics, and tables. Input caliper dimensions
-(length and width per tumor per session) or a single value for each tumor per
-session, like a bioluminescence signal or an imaging volume. The software
+curves, survival curves, group statistics, and tables. Each reading can be a
+single value per tumor per session from any readout, such as an imaging volume
+or a bioluminescence signal, or a caliper length and width. The software
 creates a directory of pdf figures and a run log that notes kept and omitted
 data. CSV tables and Excel workbooks are optional.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098960.svg)](https://doi.org/10.5281/zenodo.25098960) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue.svg)](#download)
 
 Recurve is a Windows program that needs no coding. It is made for studies with a
 deinduction (DI) day 0, like tumors where an inducible oncogene is turned off to

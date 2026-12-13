@@ -12,16 +12,17 @@ authors:
   - family-names: "T."
     given-names: "Hamza"
 abstract: >-
-  Recurve is a Windows program that converts data from mouse tumor measurement
-  spreadsheets containing caliper length and width or one value per tumor per
-  session such as an imaging signal into individual and group plots. These
-  plots show growth, regression and regrowth rates, recurrence-free and
-  regrowth-free survival, group comparisons with effect sizes, proportion
-  endpoints and optional parametric analyses. It generates PDF files, CSV
-  data, and an Excel file containing a quality-check report. The software
-  works for studies using a deinduction day 0, accepts various spreadsheet
-  formats, verifies data for errors before processing, and features a blinded
-  tool for recurrence calls.
+  Recurve is a Windows program that converts data from mouse tumor
+  measurement spreadsheets containing one value per tumor per session from
+  any readout, such as an imaging signal, or caliper length and width, into
+  individual and group plots. These plots show growth, regression and
+  regrowth rates, recurrence-free and regrowth-free survival, group
+  comparisons with effect sizes, proportion endpoints and optional
+  parametric analyses. It generates PDF files, CSV data, and an Excel file
+  containing a quality-check report. The software works for studies using a
+  deinduction day 0, accepts various spreadsheet formats, verifies data for
+  errors before processing, and features a blinded tool for recurrence
+  calls.
 keywords:
   - tumor growth
   - caliper
