@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in Recurve does not work as the README, Info / Help or the manual describe
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem.
+
+        **Never attach unpublished data, results or figures**, including screenshots that show them. Describe
+        your spreadsheet instead (layout, headings, a made-up row or two), or build a small example with
+        "Create example spreadsheet..." that shows the problem. Run logs contain folder paths and animal IDs;
+        edit out anything you do not want public.
+
+        Security problems: see SECURITY.md before you write the issue.
+  - type: input
+    id: version
+    attributes:
+      label: Recurve version
+      description: Shown near the top of log_qc_report.txt and at the right end of the window's top band (for example 1.0.0).
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Input layout
+      description: As named by Check my file.
+      options:
+        - Recurve template (measurements and animals sheets)
+        - CSV / TSV / TXT table
+        - Own sheet mapped with Columns...
+        - Paper form (style1)
+        - Date-by-tumor grid (style2)
+        - Database export (RDB_Export)
+        - Not about reading a file (window, recurrence caller, installation)
+    validations:
+      required: true
+  - type: dropdown
+    id: measurement
+    attributes:
+      label: What one measurement is
+      options:
+        - caliper (length and width)
+        - value (one number per tumor per session)
+        - Not relevant
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Include the exact message from the window or the run log if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The options you set in the window and what you clicked.
+  - type: textarea
+    id: log
+    attributes:
+      label: Run log excerpt
+      description: The relevant lines of log_qc_report.txt or of the Check my file report (search for ERROR or WARNING). Edit out paths and IDs you do not want public.
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: For example "Windows 11".
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have not attached unpublished data, results or figures.
+          required: true
+        - label: I ran Check my file on the spreadsheet (if the problem is about reading a file).
