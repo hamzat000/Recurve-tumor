@@ -13,10 +13,11 @@ data. CSV tables and Excel workbooks are optional.
 
 Recurve is a Windows program that needs no coding. It is made for studies with a
 deinduction (DI) day 0, like tumors where an inducible oncogene is turned off to
-monitor regression, minimal residual disease, and recurrence. Studies without a
-deinduction date work but mostly create curves. Here, the first measurement is
-the start point, and growth rates, survival curves, and results measured from
-deinduction are marked as not tested.
+monitor regression, minimal residual disease, and recurrence. Depending on your 
+experiment, you may choose some other meaning for DI day (e.g., treatment start).
+Studies without a deinduction date work but mostly create curves. Here, the 
+first measurement is the start point, and growth rates, survival curves, and 
+results measured from deinduction are marked as not tested.
 
 With deinduction dates, one run gives you:
 
