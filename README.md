@@ -70,7 +70,7 @@ export values ready for Prism.
   of roughly 24 animals takes about a minute on a desktop PC.
 - **Reads a plain table as it is.** Recurve reads any sheet with one measurement
   per row. It finds common headings like `mouse_id`, `Ear tag`, `side`, and
-  `flank`; otherwise you map the columns once in **Columns…**. It also accepts
+  `flank`; otherwise you map the columns once in **Columns…**; it also accepts
   its own template, that table as a CSV, and three fixed layouts: a paper form,
   a date-by-tumor grid, and a database export.
 - **Check my file before you run.** It shows the layout, column meanings,
@@ -103,13 +103,14 @@ export values ready for Prism.
 
 - **Recurrence calls stay yours.** The internal recurrence tool displays a
   single tumor at a time, concealing the group and ear tag automatically, and
-  offers no suggestions. It stores calls in a duplicate of your workbook or, if
-  the input sheet is unavailable, a distinct calls file. You may also enter
+  offers no suggestions. It stores calls in a copy of your workbook or, if
+  the input sheet is unavailable, a separate calls file. You may also enter
   calls manually in a sheet.
 - **Survival without calls, too.** Regrowth-free survival calculates the number
   of days after deinduction when a tumor returns to the landmark size (default 3
   x 3 mm) after dropping below it. This calculation uses only measurements.
-  Tumors that never fall below the landmark are excluded by name.
+  Tumors that never fall below the landmark are left out of this readout and
+  listed by name.
 - **Effect sizes, not only p-values.** Each comparison gives the size of the
   difference with a 95% interval, uses a Holm multiple-comparison adjustment for
   all group pairs per page, and shows if group sizes are too small to reach p <
@@ -274,11 +275,10 @@ template, CSV, or mapped sheet, provide a `value` column instead of length and
 width. Provide the unit and detection limit so "gone" and "recurred" are defined
 for your signal.
 
-**Recurrence calls** are entered by the user manually instead of by the
-software. You may record entries in a calls sheet (`animal_id, tumor,
-recurrence_date, call, note`; a `recurrence_day` column of days after day 0
-works in place of the date, as in the example calls file) or use the **Call
-recurrences...** tool in Recurve.
+**Recurrence calls** are always yours to make. You may record entries in a
+calls sheet (`animal_id, tumor, recurrence_date, call, note`; a
+`recurrence_day` column of days after day 0 works in place of the date, as in
+the example calls file) or use the **Call recurrences...** tool in Recurve.
 
 ## What you get
 
