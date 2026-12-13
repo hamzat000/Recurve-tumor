@@ -12,7 +12,7 @@ Security fixes are made for the latest release only. Please update to it before 
 ## Reporting a vulnerability
 
 Report security problems by opening an issue on the GitHub page
-(https://github.com/hamzat000/recurve/issues). Include the Recurve version, the impact, and steps to
+(https://github.com/hamzat000/Recurve-tumor/issues). Include the Recurve version, the impact, and steps to
 reproduce. Because issues are public, give a short description first if the details could enable misuse, and
 say that more details are available. Do not include unpublished data.
 
@@ -22,7 +22,7 @@ unless they ask otherwise.
 ## What Recurve does that matters for security
 
 - Recurve is not code-signed. Download it only from the releases page
-  (https://github.com/hamzat000/recurve/releases) or Zenodo (https://doi.org/10.5281/zenodo.25098960),
+  (https://github.com/hamzat000/Recurve-tumor/releases) or Zenodo (https://doi.org/10.5281/zenodo.25098960),
   and compare each file with `SHA256SUMS.txt` on the release page (in PowerShell:
   `Get-FileHash <file> -Algorithm SHA256`).
 - Recurve uses no network connection. It sends no data anywhere and downloads nothing.

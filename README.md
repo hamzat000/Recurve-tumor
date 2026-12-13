@@ -1,4 +1,4 @@
-# Recurve
+# Recurve: Tumor Dynamics Analysis
 
 *Tumor growth curves, regression and recurrence from your tumor measurements.*
 
@@ -197,7 +197,7 @@ represents missing data). *Synthetic example data.*
 
 - **Windows program** (tested on Windows 11; Windows 10 remains untested):
   Get `Recurve-1.0.0-windows.zip` from the [GitHub release
-  page](https://github.com/hamzat000/recurve/releases) or the Zenodo
+  page](https://github.com/hamzat000/Recurve-tumor/releases) or the Zenodo
   record ([DOI:
   10.5281/zenodo.25098960](https://doi.org/10.5281/zenodo.25098960)). Extract
   the folder and launch the `.exe`. This zip file includes the software,
@@ -377,7 +377,7 @@ manual's methods section lists the formulas and rules.
 ## Contact
 
 Report problems by opening an issue at
-https://github.com/hamzat000/recurve/issues. Include the
+https://github.com/hamzat000/Recurve-tumor/issues. Include the
 `log_qc_report.txt` from the run's folder; it shows the exact version and main
 settings. You need a free GitHub account.
 
@@ -385,7 +385,7 @@ settings. You need a free GitHub account.
 
 If you use Recurve in published work, please cite the archived release:
 
-> T., Hamza (2026). Recurve (version 1.0.0). Zenodo.
+> T., Hamza (2026). Recurve: Tumor Dynamics Analysis (version 1.0.0). Zenodo.
 > https://doi.org/10.5281/zenodo.25098960
 
 [`CITATION.cff`](CITATION.cff) provides machine-readable citation details. State
@@ -403,3 +403,6 @@ the version used in your methods section; each run records the version in
 
 Recurve is research software offered as is, without warranty. This is not a
 medical device. Compare the output to your own assessment of the data.
+
+Recurve is independent academic software and is not affiliated with any
+company or product.
