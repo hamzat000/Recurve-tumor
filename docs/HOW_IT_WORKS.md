@@ -165,8 +165,9 @@ from measurements alone.
 
 Both use the log-rank test with Holm-adjusted p-values between pairs of groups.
 Hazard ratios and 95% intervals are provided in both log-rank and
-Mantel-Haenszel forms. Regrowth curves match at the time of recurrence for every
-individual tumor.
+Mantel-Haenszel forms. An option adds the restricted mean survival time (RMST),
+which does not assume proportional hazards; if two curves cross, the page says
+so. Regrowth curves match at the time of recurrence for every individual tumor.
 
 **Are an animal's tumors independent?**
 Per-tumor analyses treat every tumor as a distinct data point. This assumes

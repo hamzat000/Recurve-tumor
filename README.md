@@ -311,7 +311,9 @@ groups** includes only the chosen groups and removes others from group tests.
 **Only compare groups vs. a single reference** compares each group to one
 reference (usually the control) rather than every pair; enable this before
 viewing results. **Save raw data (Prism-ready Excel files)** creates the
-`Raw_data/` folder mentioned above.
+`Raw_data/` folder mentioned above. **RMST (no PH assumed)**, also off by
+default, adds restricted mean survival time comparisons, which do not assume
+proportional hazards, to the survival pages.
 
 ## The analysis, step by step
 

@@ -23,7 +23,8 @@ statistics, and tables.
 - **Recurrence:** Supports calls you make yourself, from a calls sheet or the
   built-in recurrence caller (one tumor at a time, blind by default, no
   suggestions). It provides Kaplan-Meier recurrence-free and regrowth-free
-  survival, with log-rank tests, for each animal and tumor.
+  survival, with log-rank tests, for each animal and tumor. An optional RMST
+  comparison does not assume proportional hazards.
 - **Statistics:** Offers rank-based group comparisons using Holm adjustment and
   effect sizes, exact tests with Wilson and Newcombe intervals for proportion
   endpoints, a measured left/right independence check, and optional parametric
