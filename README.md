@@ -402,6 +402,9 @@ the version used in your methods section; each run records the version in
   [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt). The zip file includes
   these notices and the MIT license inside `LICENSE.txt`.
 
+Most plot colors are from Paul Tol's colorblind-safe schemes
+(https://sronpersonalpages.nl/~pault/).
+
 Recurve is research software offered as is, without warranty. This is not a
 medical device. Compare the output to your own assessment of the data.
 
