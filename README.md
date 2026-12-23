@@ -11,12 +11,12 @@ data. CSV tables and Excel workbooks are optional.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098960.svg)](https://doi.org/10.5281/zenodo.25098960) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue.svg)](#download)
 
-Recurve is a Windows program that needs no coding. It is made for studies with a
-deinduction (DI) day 0, like tumors where an inducible oncogene is turned off to
-monitor regression, minimal residual disease, and recurrence. Depending on your 
-experiment, you may choose some other meaning for DI day (e.g., treatment start).
-Studies without a deinduction date work but mostly create curves. Here, the 
-first measurement is the start point, and growth rates, survival curves, and 
+Recurve is a Windows program that doesn't need coding. It is best suited for studies with a
+day 0, like a therapy start or an inducible oncogene being turned off (deinduction) to
+monitor regression, minimal residual disease, and recurrence. Depending on your
+experiment, you may choose some other meaning for deinduction (DI) day / day 0.
+Studies without a deinduction date work but mostly create curves, with fewer applicable analyses.
+In such cases, the first measurement is the start point, and growth rates, survival curves, and
 results measured from deinduction are marked as not tested.
 
 With deinduction dates, one run gives you:
@@ -29,14 +29,13 @@ With deinduction dates, one run gives you:
 - survival without recurrence from recurrence calls and survival without
   regrowth from measurements (Kaplan-Meier, log-rank tests, hazard ratios);
 - rank-based comparisons of groups giving each difference's size and its 95%
-  interval instead of just a p-value;
+  interval, in addition to a p-value;
 - a quality-check report and plain-language definitions for every term.
 
 Recurve checks your data before starting analysis. By default, errors that might
 swap animal, tumor, or date information will halt the process and show a message
 pointing to the row, animal, tumor, or date with the problem. Empty cells are
-recorded as "not measured" instead of zero. Your spreadsheet will not be
-modified.
+recorded as "not measured" instead of zero. Your original spreadsheet isn't modified.
 
 Extract the Windows program, click **Create example spreadsheet**, choose the
 example as input, then click **Check my file** and **Run**. A study involving
@@ -93,7 +92,7 @@ export values ready for Prism.
   issues warnings for year typos, sudden spikes that return immediately, or
   swapped Left/Right readings. Messages identify the sheet row, animal, tumor,
   or date.
-- **Nothing is quietly changed.** A zero means "not palpable"; a blank means
+- **Nothing is quietly changed.** A zero means "not detected"; a blank means
   "not measured". Recurve uses readings as written. Documented rules (e.g., for
   a tumor with no deinduction day reading, the last reading within the 3 days
   before is used) appear in the run log.
@@ -118,7 +117,7 @@ export values ready for Prism.
   difference with a 95% interval, uses a Holm multiple-comparison adjustment for
   all group pairs per page, and shows if group sizes are too small to reach p <
   0.05.
-- **Two tumors per animal, checked on your data.** Recurve calculates tumor
+- **Multiple tumors per animal, checked on your data.** Recurve calculates tumor
   correlation, identifies the effective number of independent tumors, and
   supplies data for each animal about survival, time to recurrence, rates after
   recurrence, and overall burden.
@@ -154,11 +153,11 @@ log-scale page. Synthetic example data.
 </p>
 
 *Regrowth-free survival (Kaplan-Meier, per animal):* Time elapsed after
-deinduction until the first of the animal's tumors that fell below 3 x 3 mm is
-recorded at 3 x 3 mm or larger again. This uses measurements only (`RgFS50` =
-median regrowth-free time). It includes hazard ratios with 95% intervals, the
-number at risk, and Holm-adjusted log-rank tests between pairs. Another page
-shows recurrence-free survival using your calls. *Synthetic example data.*
+deinduction until the first of the animal's tumors that fell below the user-set
+landmark tumor size (e.g., 3 x 3 mm) is recorded at that size or larger again.
+This uses measurements only (`RgFS50` = median regrowth-free time). It includes hazard
+ratios with 95% intervals, the number at risk, and Holm-adjusted log-rank tests
+between pairs. Another page shows recurrence-free survival using your calls. *Synthetic example data.*
 
 <p align="center">
   <img src="docs/images/group_comparison.png" width="800"
@@ -195,7 +194,7 @@ represents missing data). *Synthetic example data.*
 
 ## Download
 
-- **Windows program** (tested on Windows 11; Windows 10 remains untested):
+- **Windows program** (tested on Windows 11; Windows 10 untested):
   Get `Recurve-1.0.0-windows.zip` from the [GitHub release
   page](https://github.com/hamzat000/Recurve-tumor/releases) or the Zenodo
   record ([DOI:
