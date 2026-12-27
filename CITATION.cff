@@ -3,9 +3,9 @@ cff-version: 1.2.0
 message: "If you use Recurve in published work, please cite it as below."
 type: software
 title: "Recurve: Tumor Dynamics Analysis"
-version: 1.0.0
-date-released: "2026-12-14"
-doi: 10.5281/zenodo.25098960
+version: 1.1.0
+date-released: "2026-12-28"
+doi: 10.5281/zenodo.25693994
 license: MIT
 repository-code: "https://github.com/hamzat000/Recurve-tumor"
 authors:
@@ -34,5 +34,5 @@ keywords:
   - Kaplan-Meier
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25098960
-    description: The archived release of Recurve 1.0.0 on Zenodo.
+    value: 10.5281/zenodo.25693994
+    description: The archived release of Recurve 1.1.0 on Zenodo.

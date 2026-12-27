@@ -5,11 +5,11 @@ in **Info / Help**; this page covers only the basics to start.
 
 ## 1. Get Recurve
 
-- **Windows:** Get `Recurve-1.0.0-windows.zip` from the Zenodo record (its DOI
+- **Windows:** Get `Recurve-1.1.0-windows.zip` from the Zenodo record (its DOI
   is under [Download](../README.md#download) in the README) or the GitHub
   release page. Extract it to any folder like Documents. You do not need to
   install it. The zip file includes the program, `README.txt`, and
-  `LICENSE.txt`. You can also download the manual, `Recurve-1.0.0-manual.html`,
+  `LICENSE.txt`. You can also download the manual, `Recurve-1.1.0-manual.html`,
   from those same locations.
 
 ## 2. Start it
@@ -20,8 +20,8 @@ in **Info / Help**; this page covers only the basics to start.
   on Windows 11, select "Show more options" by right-clicking the `.exe`, then
   choose "Send to" > "Desktop (create shortcut)".
 
-Complete the three steps at the top of the window: select the input file, pick a
-destination for the output, and click **Run**.
+In the window, select the input file, pick a destination for the output, and click
+**Run**.
 
 ## 3. Run the example
 
@@ -79,12 +79,14 @@ prevent overwriting. Open its contents in this order:
    each row holds one measurement. This mapping is kept in a separate file near
    your spreadsheet and does not modify the original file.
 
-Recurve identifies five layouts: its own template consisting of a measurements
+Recurve identifies six layouts: its own template consisting of a measurements
 sheet and an animals sheet, the same table saved as a `.csv`, `.tsv`, or `.txt`
-file, and three set layouts: a transcription of paper forms with repeating
-session blocks, a grid organized by date and tumor, and a specific tumor
-database export. For other layouts, one row per measurement is needed for
-**Columns…** to work. Convert old `.xls` files to `.xlsx` before use.
+file, a value grid with one row per animal and one column per date or `Day 7`
+(set **What one measurement is** to `value`), and three set layouts: a
+transcription of paper forms with repeating session blocks, a grid organized by
+date and tumor, and a specific tumor database export. For other layouts, one row
+per measurement is needed for **Columns…** to work. Convert old `.xls` files to
+`.xlsx` before use.
 
 ### You are starting a new spreadsheet
 
@@ -105,7 +107,7 @@ example rows left in place are analyzed together with your animals.
   the run log names it.
 - **One value per tumor instead of a length and width** (an imaging volume, a
   photon flux): change `length` and `width` to a single `value` column and set
-  **What one measurement is** to `value`. State the unit and the level at or
+  **What one measurement is** (under **Show all options**) to `value`. State the unit and the level at or
   below which a tumor is considered gone.
 
 Recurve accepts common date formats (2025-03-07, 03/07/2025, 7-Mar-2025) and
@@ -121,12 +123,12 @@ requires no calls as it uses measurements alone. Two ways to give calls:
 - **A calls sheet:** Include a sheet with columns `animal_id, tumor,
   recurrence_date, call, note`. Use `call` values of 1 (it recurred), 0 (it had
   not recurred by that date), or `exclude`. The `tumor` column is optional for
-  the initial recurrence of each animal; a `recurrence_day` column (days after
+  the initial recurrence of each animal, but growth after recurrence needs it; a `recurrence_day` column (days after
   day 0) can replace `recurrence_date`. Put this in your workbook as a new tab
   or a different file selected under **Recurrence calls (optional)**. Animals
   without a call are censored at their final measurement. In the per-tumor
-  curve, animals with only some tumors called are omitted by name unless the
-  sheet lists only recurrences.
+  curve of **Every tumor (per site)**, animals with only some tumors called are
+  omitted by name unless the sheet lists only recurrences.
 - **The recurrence caller:** Click **Call recurrences...**. The program shows
   data for a single tumor at once, and it hides the group and ear tag by
   default. Indicate where a tumor recurred (R), has not yet recurred (N), or is
@@ -146,7 +148,15 @@ confirmation. Synthetic example data.
 
 ### Options worth knowing
 
-All of these are off by default. **Info / Help**, section 6, explains each one.
+**Info / Help**, section 6, explains each one.
+
+**Tumors analyzed** decides which tumor stands for each animal when animals have
+several. By default every animal counts once, because tumors of one animal are
+not independent, and every page says which tumor it uses. Choose **Every tumor
+(per site)** to count each tumor. With "first to recur", most pages show
+only the animals that recurred, which are selected groups.
+
+All of these are off by default:
 
 - **Additional readouts:** Contains the waterfall, spider, and heatmap pages
   plus one Excel workbook and all CSV tables without altering results.

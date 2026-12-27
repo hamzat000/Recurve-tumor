@@ -6,7 +6,7 @@ Security fixes are made for the latest release only. Please update to it before 
 
 | Version | Supported |
 |---|---|
-| latest release (1.0.0 at the time of writing) | yes |
+| latest release (1.1.0 at the time of writing) | yes |
 | older releases | no |
 
 ## Reporting a vulnerability

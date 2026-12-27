@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: Recurve version
-      description: Shown near the top of log_qc_report.txt and at the right end of the window's top band (for example 1.0.0).
+      description: Shown near the top of log_qc_report.txt and at the right end of the window's top band (for example 1.1.0).
     validations:
       required: true
   - type: dropdown

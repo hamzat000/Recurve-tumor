@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.0
+
+**Some results change from 1.0.0**
+
+- **Each animal counts once by default** in studies with several tumors per animal.
+  Every page says which tumor it uses. For the 1.0.0 pages, set **Tumors analyzed** to
+  **Every tumor (per site)**.
+- **Survival medians** (RFS50, RgFS50, TTL50) are corrected for curves that reach
+  exactly 50%, and follow Prism's midpoint rule.
+- **Mann-Whitney p-values** are exact up to 100 values in the smaller group, with or
+  without ties. **Kruskal-Wallis p-values** are exact for small groups. Each says
+  "exact" or "approximate".
+- **Smaller corrections:** p-values at 0.05, clearance and regrowth in single-value
+  studies with a detection limit, ties between whole-animal totals, uneven group-mean
+  bins and, in the parametric folder, Barnard's test, the assumption checks and the
+  last digit of the Weibull model.
+
+**New**
+
+- Medians with 95% limits, and exact log-rank p-values for small groups.
+- With every tumor counted, p-values that count animals are shown beside the others.
+- More layouts are read: value grids, tables with day numbers and no dates, and tables
+  with one tumor per animal and no tumor column.
+- A simpler window: less-used options are under **Show all options**.
+- A database export with several experiments waits until you choose one.
+- Choosing another spreadsheet clears the boxes that belonged to the previous one.
+- [How the results were checked](docs/VALIDATION.md), and how to repeat a result in
+  Prism or R (in the manual).
+
 ## 1.0.0 - first public release
 
 Recurve processes mouse tumor measurement spreadsheets to produce growth curves,
