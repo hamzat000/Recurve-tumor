@@ -256,8 +256,9 @@ readouts of a run.
 
 Every run generates a `run_<date>_<time>` directory containing the PDF figures,
 a `log_qc_report.txt` file with the version, primary and changed settings, data
-checks, and reasons for excluded data, and `definitions.txt` describing each
-term for the run's settings. If a page shows p < 0.05, it also produces
+checks, and reasons for excluded data, `tidy_measurements.csv` with your measurements
+as Recurve read them, and `definitions.txt` describing each term for the run's
+settings. If a page shows p < 0.05, it also produces
 `significant_results.pdf`, an index of those pages that links to the figures
 rather than listing results. Users can choose to include CSV tables, a file for
 Excel, plots of the response, the parametric folder, and workbooks of raw data

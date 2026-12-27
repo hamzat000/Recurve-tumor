@@ -19,6 +19,25 @@ Studies without a deinduction date work but mostly create curves, with fewer app
 In such cases, the first measurement is the start point, and growth rates, survival curves, and
 results measured from deinduction are marked as not tested.
 
+**Recurve works in two main steps. Please check the first one yourself.**
+
+1. Your input spreadsheet is converted into Recurve's "tidy" table format. This
+   step carries the most user-to-user variance, especially if you don't use the
+   provided template. Before you use the results, open `tidy_measurements.csv` in
+   the results folder and make sure it matches your spreadsheet.
+2. The tidy table becomes your results. Every curve, rate, and test is calculated
+   from that table, combined with your recurrence calls and settings. This step has
+   been well checked:
+   - Over 10,000 numbers compared with R
+   - Eight analyses repeated in GraphPad Prism
+   - Published examples from R, SAS, Stata, NIST and textbooks reproduced
+   - Over 50 simulated studies recalculated by separate code
+   - Nearly a hundred test files run before release
+
+These checks provide evidence that Recurve is behaving as intended but do not
+guarantee that behavior is appropriate for your specific study and questions -
+that's up to you to decide.
+
 With deinduction dates, one run gives you:
 
 - one page for each animal with every tumor curve, your notes, and recurrence
@@ -306,6 +325,7 @@ Each run writes a new `run_<date>_<time>` folder:
 | In the run folder | What it is | When |
 |---|---|---|
 | `log_qc_report.txt` | Run log, quality checks, version, main settings, and every other setting that differs from the config file defaults | Always |
+| `tidy_measurements.csv` | Your measurements as Recurve read them, one row each, to compare with your spreadsheet | Always |
 | `definitions.txt` | Definitions of terms and measurements | Always |
 | `per_animal_curves/` | One page per animal for each chosen scale | Always |
 | `group_comparisons/` | Curves for groups, comparisons, proportions, survival, and regrowth | Always (deinduction dates are required for survival curves; calls are required for regrowth-after-recurrence pages) |

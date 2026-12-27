@@ -57,13 +57,14 @@ prevent overwriting. Open its contents in this order:
 
 1. **`log_qc_report.txt`**: lists the version, settings, data included or
    excluded, and all data check results.
-2. **`per_animal_curves/`**: contains one page per animal. Review these to
-   verify data were read correctly.
-3. **`group_comparisons/`**: contains curves for groups, comparisons,
+2. **`tidy_measurements.csv`**: your measurements as Recurve read them. Make sure
+   they match your spreadsheet.
+3. **`per_animal_curves/`**: contains one page per animal.
+4. **`group_comparisons/`**: contains curves for groups, comparisons,
    proportions, and survival.
-4. **`definitions.txt`**: provides definitions for all terms on all pages and
+5. **`definitions.txt`**: provides definitions for all terms on all pages and
    table columns.
-5. **`significant_results.pdf`**: an index of pages with p < 0.05. This file
+6. **`significant_results.pdf`**: an index of pages with p < 0.05. This file
    only exists if at least one page has a significant result. This file links to
    figures rather than listing findings. It collects pages from several readouts
    without applying corrections between them.

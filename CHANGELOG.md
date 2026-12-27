@@ -23,6 +23,8 @@
 - With every tumor counted, p-values that count animals are shown beside the others.
 - More layouts are read: value grids, tables with day numbers and no dates, and tables
   with one tumor per animal and no tumor column.
+- Every run saves `tidy_measurements.csv`, your measurements as Recurve read them, to
+  compare with your spreadsheet.
 - A simpler window: less-used options are under **Show all options**.
 - A database export with several experiments waits until you choose one.
 - Choosing another spreadsheet clears the boxes that belonged to the previous one.
