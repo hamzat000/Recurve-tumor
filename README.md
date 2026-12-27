@@ -9,7 +9,7 @@ or a bioluminescence signal, or a caliper length and width. The software
 creates a directory of pdf figures and a run log that notes kept and omitted
 data. CSV tables and Excel workbooks are optional.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25693994.svg)](https://doi.org/10.5281/zenodo.25693994) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue.svg)](#download)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098959.svg)](https://doi.org/10.5281/zenodo.25098959) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue.svg)](#download)
 
 Recurve is a Windows program that doesn't need coding. It is best suited for studies with a
 day 0, like a therapy start or an inducible oncogene being turned off (deinduction) to
@@ -207,7 +207,7 @@ shown by its largest tumor at day 0. *Synthetic example data.*
   Get `Recurve-1.1.0-windows.zip` from the [GitHub release
   page](https://github.com/hamzat000/Recurve-tumor/releases) or the Zenodo
   record ([DOI:
-  10.5281/zenodo.25693994](https://doi.org/10.5281/zenodo.25693994)). Extract
+  10.5281/zenodo.25098959](https://doi.org/10.5281/zenodo.25098959)). Extract
   the folder and launch the `.exe`. This zip file includes the software,
   `README.txt`, and `LICENSE.txt`. No setup is needed. If you see "Windows
   protected your PC", select "More info" and then "Run anyway". The program
@@ -392,7 +392,7 @@ settings. You need a free GitHub account.
 If you use Recurve in published work, please cite the archived release:
 
 > T., Hamza (2026). Recurve: Tumor Dynamics Analysis (version 1.1.0). Zenodo.
-> https://doi.org/10.5281/zenodo.25693994
+> https://doi.org/10.5281/zenodo.25098959
 
 [`CITATION.cff`](CITATION.cff) provides machine-readable citation details. State
 the version used in your methods section; each run records the version in
